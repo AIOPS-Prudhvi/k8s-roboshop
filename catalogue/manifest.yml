@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: mongodb
-          image: prudhvi0906/catalogue:v1
+          image: prudhvi0906/catalogue:v2
           envFrom: 
           - configMapRef: 
               name: catalogue

@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: mongodb
-          image: prudhvi0906/mongodb:v1
+          image: prudhvi0906/mongodb:v2
 ---
 apiVersion: v1
 kind: Service
