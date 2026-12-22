@@ -3,5 +3,6 @@ kind: Namespace
 metadata:
   name: roboshop
   labels:
-    environment: dev
     project: roboshop
+    env: dev
+    tier: database
