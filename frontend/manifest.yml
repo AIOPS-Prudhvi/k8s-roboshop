@@ -98,7 +98,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: prudhvi0906/frontend:v1
+          image: prudhvi0906/frontend:v2
           volumeMounts:
             - name: nginx-config
               mountPath: /etc/nginx/nginx.conf
