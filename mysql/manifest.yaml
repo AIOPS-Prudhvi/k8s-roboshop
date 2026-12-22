@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mysql
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev
+      tier: database
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev
+        tier: database
+        component: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: prudhvi0906/mysql:v2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: roboshop
+  labels:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mysql
+spec:
+  selector:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mysql
+  ports:
+    - protocol: TCP
+      port: 3306
+      targetPort: 3306
