@@ -1,7 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
+Namespace: roboshop
 metadata:
   name: mongodb
+  namespace: roboshop
   labels:
     project: roboshop
     env: dev
