@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq
+type: Opaque
+data:
+  username: cm9ib3Nob3AK
+  password: cm9ib3Nob3AxMjMK
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mabbitmq
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      project: roboshop
+      env: dev
+      tier: database
+      component: mabbitmq
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        env: dev
+        tier: database
+        component: mabbitmq
+    spec:
+      containers:
+        - name: mabbitmq
+          image: rabbitmq:3
+          envFrom:
+          - secretRef:
+              name: rabbitmq
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mabbitmq
+  namespace: roboshop
+  labels:
+    project: roboshop
+    env: dev
+    tier: database
+    component: mabbitmq
+spec:
+  selector:
+    project: roboshop
+    env: dev
+    tier: database
+  ports:
+    - protocol: TCP
+      port: 5672
+      targetPort: 5672
+
+
+
+
