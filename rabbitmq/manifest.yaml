@@ -10,13 +10,13 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: mabbitmq
+  name: rabbitmq
   namespace: roboshop
   labels:
     project: roboshop
     env: dev
     tier: database
-    component: mabbitmq
+    component: rabbitmq
 spec:
   replicas: 2
   selector:
@@ -24,17 +24,17 @@ spec:
       project: roboshop
       env: dev
       tier: database
-      component: mabbitmq
+      component: rabbitmq
   template:
     metadata:
       labels:
         project: roboshop
         env: dev
         tier: database
-        component: mabbitmq
+        component: rabbitmq
     spec:
       containers:
-        - name: mabbitmq
+        - name: rabbitmq
           image: rabbitmq:3
           envFrom:
           - secretRef:
@@ -43,13 +43,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: mabbitmq
+  name: rabbitmq
   namespace: roboshop
   labels:
     project: roboshop
     env: dev
     tier: database
-    component: mabbitmq
+    component: rabbitmq
 spec:
   selector:
     project: roboshop
