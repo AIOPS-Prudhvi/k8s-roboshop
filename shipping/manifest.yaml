@@ -38,6 +38,25 @@ spec:
       containers:
         - name: mongodb
           image: prudhvi0906/shipping:v2
+          ports:
+          - name: liveness-port
+            containerPort: 8080
+          startupProbe:
+            httpGet:
+              path: /health
+              port: liveness-port
+            failureThreshold: 12
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: liveness-port
+            periodSeconds: 10  
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: liveness-port
+            periodSeconds: 10    
           envFrom: 
           - configMapRef: 
               name: shipping
