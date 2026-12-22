@@ -6,8 +6,8 @@ metadata:
   namespace: roboshop
 data:
   # property-like keys; each key maps to a simple value
-  CART_ENDPOINT: cart:8080
-  MONGO_URL: DB_HOST:mysql 
+  CART_ENDPOINT: "cart:8080"
+  MONGO_URL: "mysql" 
 ---
 apiVersion: apps/v1
 kind: Deployment
